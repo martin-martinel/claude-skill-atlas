@@ -1,14 +1,14 @@
 # Install guide (for Claude Code)
 
 Claude: follow these steps when the user asks you to install this repo, for example
-"Install the skills from https://github.com/<owner>/claude-skill-atlas". Keep the user informed in short lines.
+"Install the skills from https://github.com/martin-martinel/claude-skill-atlas". Keep the user informed in short lines.
 
 ## 1. Get the repo
 
 If you are not already inside a clone of it:
 
 ```bash
-git clone https://github.com/<owner>/claude-skill-atlas ~/claude-skill-atlas
+git clone https://github.com/martin-martinel/claude-skill-atlas ~/claude-skill-atlas
 cd ~/claude-skill-atlas
 ```
 

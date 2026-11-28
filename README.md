@@ -8,7 +8,7 @@ motion graphics, video breakdowns, HyperFrames and Remotion, Blender 3D, brand a
 
 Open Claude Code and say:
 
-> Install the skills from https://github.com/&lt;owner&gt;/claude-skill-atlas, following its INSTALL.md
+> Install the skills from https://github.com/martin-martinel/claude-skill-atlas, following its INSTALL.md
 
 Claude clones this repo, shows you the list, asks a few questions (everything or some groups, where to keep the
 files), installs, checks which tools you're missing, and then builds your own Skill Atlas page.
@@ -16,7 +16,7 @@ files), installs, checks which tools you're missing, and then builds your own Sk
 Prefer to do it yourself:
 
 ```bash
-git clone https://github.com/<owner>/claude-skill-atlas ~/claude-skill-atlas
+git clone https://github.com/martin-martinel/claude-skill-atlas ~/claude-skill-atlas
 cd ~/claude-skill-atlas
 python3 install.py --list       # see what you'd get
 python3 install.py              # install everything
