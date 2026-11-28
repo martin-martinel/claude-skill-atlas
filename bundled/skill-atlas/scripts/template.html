@@ -1,0 +1,358 @@
+<title>Skill Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: job picker on top, then a filterable card grid grouped by category, like a tool rack with labelled drawers */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --fg:#161a24; --muted:#5c6475; --line:#dde0e8; --accent:#2f4fe0; --accent-soft:#e6eafc;
+  --ads:#d9466f; --motion:#7a4fe0; --analyze:#d07a12; --engine:#2f4fe0; --3d:#138a74; --brand:#b8417f; --web:#0e7fb0; --docs:#5b6b18; --dev:#5c6475; --unsorted:#a33b3b;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12141b; --panel:#1b1e28; --fg:#e8eaf1; --muted:#9aa1b2; --line:#2c3040; --accent:#8ea2ff; --accent-soft:#252c4d;
+  --ads:#ff7d9c; --motion:#b49bff; --analyze:#f2a548; --engine:#8ea2ff; --3d:#4fd1b2; --brand:#f08cc0; --web:#5cc4f0; --docs:#b5c95a; --dev:#9aa1b2; --unsorted:#ff8a8a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141b; --panel:#1b1e28; --fg:#e8eaf1; --muted:#9aa1b2; --line:#2c3040; --accent:#8ea2ff; --accent-soft:#252c4d;
+  --ads:#ff7d9c; --motion:#b49bff; --analyze:#f2a548; --engine:#8ea2ff; --3d:#4fd1b2; --brand:#f08cc0; --web:#5cc4f0; --docs:#b5c95a; --dev:#9aa1b2; --unsorted:#ff8a8a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header h1{font:800 clamp(2rem,5vw,3.1rem)/1 var(--f-display);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px;color:var(--muted)}
+.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
+h2{font:700 1.25rem/1.2 var(--f-display);margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.job .q{font-weight:600;font-size:14px}
+.job .picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pick{font:500 12.5px var(--f-mono);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;padding:3px 8px;cursor:pointer}
+.pick.main{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.pick:hover{border-color:var(--accent)}
+.job .or{font-size:11.5px;color:var(--muted)}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 260px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+#q:focus,.chip:focus-visible,.pick:focus-visible,select:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+select{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+.chip{font:500 12.5px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip .ct{opacity:.6;font-variant-numeric:tabular-nums}
+.group{display:flex;flex-direction:column;gap:10px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ghead h3{font:700 1.15rem var(--f-display);margin:0}
+.ghead span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card.flash{box-shadow:0 0 0 3px var(--accent)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font:500 14px var(--f-mono);word-break:break-word}
+.copy{font:500 11px var(--f-body);border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:5px;padding:2px 7px;cursor:pointer;flex:none}
+.copy:hover{color:var(--fg);border-color:var(--fg)}
+.desc{margin:0;font-size:13.5px}
+.ask{margin:0;font-size:12.5px;color:var(--muted)}
+.ask i{font-style:normal;color:var(--fg)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tag{font-size:11px;padding:1px 7px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.star{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.tag.new{background:var(--fg);color:var(--bg);border-color:transparent;font-weight:600}
+.tag.paid{color:var(--analyze);border-color:currentColor}
+.repo{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.repo a{color:var(--accent);text-decoration:none;font-weight:500}
+.repo a:hover{text-decoration:underline}
+.repo .none{color:var(--muted)}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.rp{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rp a{font:500 13px var(--f-mono);color:var(--accent);text-decoration:none;word-break:break-word}
+.rp a:hover{text-decoration:underline}
+.rp span{font-size:12px;color:var(--muted)}
+.journeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px;align-items:start}
+.jr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.jr.first{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.jr h3{font:700 1.05rem/1.25 var(--f-display);margin:0;text-wrap:balance}
+.jr .goal{margin:0;font-size:12.5px;color:var(--muted)}
+.jr .badge{align-self:flex-start;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--panel)}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.st{position:relative;display:grid;grid-template-columns:26px 1fr;gap:0 10px;padding-bottom:14px}
+.st::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}
+.st:last-child::before{display:none}
+.st .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--f-body);background:var(--bg);border:2px solid var(--jc);color:var(--fg);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.st.decide .num{background:var(--jc);color:var(--panel)}
+.st .body{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:2px}
+.st .tt{font-weight:600;font-size:13.5px;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.st .dd{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.st .sks{display:flex;flex-wrap:wrap;gap:5px}
+.cost{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor}
+.cost.free{color:var(--3d)} .cost.paid{color:var(--analyze)} .cost.mixed{color:var(--muted)}
+.br{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.br div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12px;color:var(--fg)}
+.br div::before{content:"→";color:var(--jc);font-weight:700}
+.st .try{font-size:12px;color:var(--muted)}
+.st .try i{font-style:normal;color:var(--fg)}
+.zoom{position:fixed;z-index:50;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 50px rgba(10,12,20,.35);display:flex;flex-direction:column;gap:6px;opacity:0;transform:scale(.96);transition:opacity .12s ease,transform .12s ease}
+.zoom.on{opacity:1;transform:none}
+.zoom .zm{position:relative;border-radius:8px;overflow:hidden;background:#0c0e14}
+.zoom .zm img,.zoom .zm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.zoom .zc{font-size:12px;color:var(--muted);padding:0 4px 2px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){.zoom{transition:none}}
+.gallery{display:flex;flex-wrap:wrap;gap:10px}
+.tile{flex:var(--ar) 1 max(150px, calc(var(--ar) * 210px));max-width:100%;min-width:0;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tile:hover,.tile:focus-visible{border-color:var(--accent);outline:none}
+.media{position:relative;aspect-ratio:var(--ar);width:100%;border-radius:6px;overflow:hidden;background:#0c0e14}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media .play{position:absolute;right:6px;bottom:6px;font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff}
+.tile .cap{display:flex;flex-direction:column;gap:1px;padding:0 4px 2px;min-width:0}
+.tile .sk{font:500 12.5px var(--f-mono);color:var(--cc)}
+.tile .lb{font-size:12px;color:var(--muted);line-height:1.35}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.thumbs a{flex:none;display:block;height:92px;aspect-ratio:var(--ar);max-width:100%;border-radius:5px;overflow:hidden;border:1px solid var(--line);background:#0c0e14}
+.thumbs a:hover{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.tag.pvtag{color:var(--accent);border-color:currentColor}
+label.only{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+footer{color:var(--muted);font-size:12.5px;max-width:80ch}
+footer code{font-family:var(--f-mono);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Skill Atlas</h1>
+    <p>Every custom skill installed in <code>~/.claude/skills</code>, most of them linked from source repos cloned to <code>{{SRC_DIR}}</code>. Start with the job you need done, or search and filter the full rack below. Type the skill name as <code>/name</code>, or just describe the job and Claude will pick it.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <h2>Getting started</h2>
+    <p class="sub">Four routes for a marketer, in the order you'd actually do them. Start with the highlighted one. Click any skill to jump to its card.</p>
+    <div class="journeys" id="journeys"></div>
+  </section>
+
+  <section>
+    <h2>Style gallery</h2>
+    <p class="sub">Real output from your own projects, made with these skills. Clips play muted; click a tile to jump to the skill.</p>
+    <div class="gallery" id="gallery"></div>
+    <div class="gfoot"><span id="gcount"></span><span>Skills without a tile haven't been used in a project yet; their repo links show the author's samples.</span></div>
+  </section>
+
+  <section>
+    <h2>Pick by job</h2>
+    <p class="sub">The filled button is the best first pick. Click any name to jump to its card.</p>
+    <div class="jobs" id="jobs"></div>
+  </section>
+
+  <section class="group" style="gap:14px">
+    <div class="controls">
+      <div class="row">
+        <input id="q" type="search" placeholder="Search skills, e.g. reel, logo, Blender, captions" aria-label="Search skills">
+        <select id="sort" aria-label="Sort"><option value="cat">Group by category</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
+        <label class="only"><input type="checkbox" id="only"> Only skills with samples</label>
+      </div>
+      <div class="row" id="chips"></div>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:26px"></div>
+  </section>
+
+  <section>
+    <h2>Source repos</h2>
+    <p class="sub">Where the skills came from. Each repo's README usually shows sample outputs. Count = skills installed from it.</p>
+    <div class="repos" id="repos"></div>
+  </section>
+
+  <footer>
+    Skills are linked from source repos cloned to <code>{{SRC_DIR}}</code>, or bundled with <a href="{{HOME_REPO}}">claude-skill-atlas</a>. Skills marked "Chinese docs" have instructions written in Chinese but answer in your language. To refresh after installing skills, type <code>/skill-atlas</code> in Claude Code. Plugin skills and built-in Anthropic skills aren't listed here. Snapshot taken {{SNAPSHOT}}.
+  </footer>
+</div>
+
+<script>
+const DATA=/*DATA*/[];
+const CATS={
+  ads:["AI ads & story videos","Full videos with generated characters, songs or voiceover"],
+  motion:["Code-made motion graphics","Specific video formats built in code: launches, explainers, charts, reveals"],
+  analyze:["Analyze & remake videos","Break down a reference, then plan or rebuild it"],
+  engine:["Video engines & animation toolkits","HyperFrames, Remotion, GSAP and helpers the formats above sit on"],
+  "3d":["3D & Blender","Live Blender control, rendering, rigging, three.js"],
+  brand:["Brand, images & art","Brand setup, logos, themes, posters, image generation"],
+  web:["Web & UI design","Pages, apps, dashboards and the Stitch design pipeline"],
+  docs:["Diagrams, docs & decks","Explainer figures, articles, slides, written comms"],
+  dev:["Dev & utilities","MCP servers, testing, knowledge-base search"],
+  unsorted:["Newly installed, not yet sorted","Raw description from the skill; ask Claude to refresh the atlas to sort these"]
+};
+const JOBS=[
+  ["A stickman explainer or faceless channel video",["directing-stickman-videos"],["vox-explainer"]],
+  ["A trending animated ad (song, cartoon, claymation)",["trendjack-animator"],["cartoon-3d-short","cinecode"]],
+  ["A short film, product film or music video",["cinecode"],["painted-animation","title-sequence-3d"]],
+  ["A SaaS or app launch video",["launch-video"],["apple-launch-film","video-shotcraft"]],
+  ["An explainer video on a topic",["style-sampling"],["vox-explainer","anything2explainer"]],
+  ["Kinetic type, showreel or promo",["kinetic-reel"],["motion-showreel","motion-effects"]],
+  ["Animate a stat, chart or milestone",["animated-chart"],["milestone-reveal"]],
+  ["Product reveal / exploded view",["anatomy-reveal"],["blender-studio"]],
+  ["Figure out how a video was made",["ad-fetch","rea-video"],["reverse-any-video","reference-to-motion"]],
+  ["Copy a reference's style for my brand",["reference-to-motion"],["style-sampling","motion-brief-writer"]],
+  ["Turn a video into a 9:16 Reel",["reel-export"],[]],
+  ["Photoreal 3D product shot",["blender-studio"],["blender-lighting-lookdev","blender-pbr-materials"]],
+  ["Set up a new brand before animating",["brand-intake"],["logo-design"]],
+  ["Design or polish a website",["impeccable"],["hallmark","huashu-design"]],
+  ["A slide deck or presentation",["guizang-ppt-skill"],["slideshow","web-video-presentation"]],
+  ["Explain a system as a diagram",["anatomy"],["architecture-diagram"]],
+  ["Generate Wan images or clips",["wan-cli"],["trendjack-animator"]],
+];
+const JOURNEYS=[
+ {t:"Remake an ad you like",goal:"See an ad that works, find out how it was built, then make your own version.",cat:"analyze",first:true,steps:[
+  {t:"Set up your brand once",s:["brand-intake"],d:"Short interview plus 3 to 5 frames you like. You get brand.md and MOTION.md, which every motion skill reads before it builds.",try:"Set up my brand for motion",c:"free"},
+  {t:"Paste the ad link",s:["ad-fetch"],d:"A Meta Ad Library ad (use the See ad details link with ?id=), an Instagram Reel, or a Facebook, TikTok or YouTube video. It saves the MP4 to your ad-references folder.",try:"How was this ad made? https://www.facebook.com/ads/library/?id=…",c:"free"},
+  {t:"Break it down",s:["rea-video"],d:"Runs on the saved file. Shot by shot: real footage, AI, 3D or code; captions and stickers; voice, music and SFX cues; edit rhythm. Ends with a remake plan.",c:"free"},
+  {t:"Pick the build skill from the breakdown",decide:true,br:[
+    ["AI characters, claymation, song",["trendjack-animator"]],
+    ["Stickman or faceless story",["directing-stickman-videos"]],
+    ["Kinetic type or UI motion",["reference-to-motion","kinetic-reel","motion-effects"]],
+    ["Product in 3D or exploded",["anatomy-reveal","blender-studio"]],
+    ["Explainer channel look",["style-sampling","vox-explainer"]]]},
+  {t:"Storyboard, then approve",s:[],d:"Claude lists the shots and renders a few keyframe stills. Nothing is fully rendered until you say go.",c:"free"},
+  {t:"Produce it",s:[],d:"The chosen skill builds the ad in your brand. Paid steps (Wan points, ElevenLabs voice) are priced and wait for your OK.",c:"mixed"},
+  {t:"Fit it to every placement",s:["reel-export"],d:"Clean 1080 × 1920 for Reels and TikTok, headline and logo inside the safe zone.",c:"free"},
+  {t:"Make test variants",s:["trendjack-animator"],d:"Same ad, new hooks or first lines, so you can A/B test what stops the scroll.",c:"paid"}]},
+ {t:"Your first AI animated ad",goal:"A trending-format ad from scratch: claymation, cartoon or song ad, on Wan.",cat:"ads",steps:[
+  {t:"Set up your brand once",s:["brand-intake"],d:"Skip if you already did it.",c:"free"},
+  {t:"Brief the ad",s:["trendjack-animator"],d:"Product, offer, audience and the format you want. It writes the script or lyrics and the shot list.",try:"Make a 30 s claymation drama-song ad for my product",c:"free"},
+  {t:"Lock the characters",s:["trendjack-animator"],d:"Character sheets and reference plates first. You approve them before any shot is made.",c:"paid"},
+  {t:"One still per line, then clips",s:["trendjack-animator","wan-cli"],d:"Each line gets a still, then a short Wan clip, with 1 or 2 lip-sync shots. Check your balance with wan credits first.",c:"paid"},
+  {t:"Voice or song",s:["trendjack-animator"],d:"One continuous ElevenLabs voiceover, or a Suno song made in the browser.",c:"paid"},
+  {t:"Captions and final cut",s:["trendjack-animator"],d:"Word-synced captions inside the Reels safe zone, assembled locally into the 1080 × 1920 video. Free.",c:"free"}]},
+ {t:"Launch or promo, no AI credits",goal:"Product launches, promos and proof posts built in code. Costs nothing to render.",cat:"motion",steps:[
+  {t:"Set up your brand once",s:["brand-intake"],d:"Colours, type and motion rules the code-built skills follow.",c:"free"},
+  {t:"Turn the idea into a brief",s:["motion-brief-writer"],d:"Rough idea in, precise build brief out. It asks for real numbers and sizes first.",try:"Write a brief for a 40 s launch video",c:"free"},
+  {t:"Build the launch film",s:["launch-video","video-shotcraft"],d:"launch-video uses real product screens; video-shotcraft starts from your landing page URL.",try:"Make a promo from my landing page URL",c:"free"},
+  {t:"Add proof posts",s:["animated-chart","milestone-reveal"],d:"Animated results charts and milestone numbers for LinkedIn and the newsletter. Values stay exact.",c:"free"},
+  {t:"Export for social",s:["reel-export"],d:"Vertical cuts with safe-zone text.",c:"free"}]},
+ {t:"Weekly content engine",goal:"Recurring organic videos: explainers, faceless shorts and stats.",cat:"engine",steps:[
+  {t:"Pick a repeatable format",decide:true,br:[
+    ["Proven explainer styles",["style-sampling"]],
+    ["30 to 60 s documentary",["vox-explainer"]],
+    ["Faceless stickman shorts",["directing-stickman-videos"]],
+    ["Long narrated explainer",["anything2explainer"]]]},
+  {t:"Write and storyboard the episode",s:["style-sampling"],d:"Topic in, script and scene list out. Approve before rendering.",c:"free"},
+  {t:"Music, voice and sound",s:["media-use"],d:"Music, SFX, voiceover and transcripts for the episode.",c:"mixed"},
+  {t:"Render and cut for each platform",s:["reel-export"],d:"Vertical for Shorts, Reels and TikTok.",c:"free"},
+  {t:"Repurpose the numbers",s:["animated-chart"],d:"Turn a stat from the episode into a looping chart post.",c:"free"}]}
+];
+const COST={free:"Free",paid:"Uses credits",mixed:"Free or credits"};
+const chip=(n,main)=>`<button class="pick${main?" main":""}" data-go="${n}">${n}</button>`;
+const renderJourneys=()=>{$("#journeys").innerHTML=JOURNEYS.map(j=>`<div class="jr${j.first?" first":""}" style="--jc:var(--${j.cat})">
+  ${j.first?`<span class="badge">Start here</span>`:""}<h3>${esc(j.t)}</h3><p class="goal">${esc(j.goal)}</p>
+  <ol class="tl">${j.steps.map((s,i)=>`<li class="st${s.decide?" decide":""}"><span class="num">${i+1}</span><div class="body">
+    <div class="tt">${esc(s.t)}${s.c?`<span class="cost ${s.c}">${COST[s.c]}</span>`:""}</div>
+    ${s.s&&s.s.length?`<div class="sks">${s.s.map((n,k)=>chip(n,k===0)).join("")}</div>`:""}
+    ${s.d?`<p class="dd">${esc(s.d)}</p>`:""}
+    ${s.try?`<span class="try">Try: <i>“${esc(s.try)}”</i></span>`:""}
+    ${s.br?`<div class="br">${s.br.map(([w,ns])=>`<div>${esc(w)}: ${ns.map((n,k)=>chip(n,k===0)).join("")}</div>`).join("")}</div>`:""}
+  </div></li>`).join("")}</ol></div>`).join("")};
+const zattr=p=>`data-zimg="${esc(p.img)}"${p.vid?` data-zvid="${esc(p.vid)}"`:""} data-zar="${p.ar}" data-zcap="${esc(p.label)}"`;
+const FLAG={star:"Start here",paid:"Uses paid credits",zh:"Chinese docs"};
+const byName=Object.fromEntries(DATA.map(s=>[s.n,s]));
+const dates=DATA.map(s=>s.d).sort();const newest=dates[dates.length-1];
+const isNew=d=>(new Date(newest)-new Date(d))/864e5<=10;
+const fmt=d=>new Date(d+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+let cat="all";
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("#stats").innerHTML=`<span><b>${DATA.length}</b> skills</span><span><b>${DATA.filter(s=>s.src!=="local"&&s.src!=="bundled").length}</b> from source repos</span><span><b>${DATA.filter(s=>isNew(s.d)).length}</b> added in the last 10 days</span><span>Latest: <b>${fmt(newest)}</b></span>`;
+
+$("#jobs").innerHTML=JOBS.map(([q,m,alt])=>`<div class="job"><div class="q">${esc(q)}</div><div class="picks">${m.map(n=>`<button class="pick main" data-go="${n}">${n}</button>`).join("")}${alt.length?`<span class="or">or</span>`+alt.map(n=>`<button class="pick" data-go="${n}">${n}</button>`).join(""):""}</div></div>`).join("");
+
+function chips(){
+  const counts={};DATA.forEach(s=>counts[s.c]=(counts[s.c]||0)+1);
+  $("#chips").innerHTML=`<button class="chip" data-cat="all" aria-pressed="${cat==="all"}">All <span class="ct">${DATA.length}</span></button>`+
+   Object.entries(CATS).filter(([k])=>counts[k]||k!=="unsorted").map(([k,[t]])=>`<button class="chip" data-cat="${k}" aria-pressed="${cat===k}"><span class="dot" style="background:var(--${k})"></span>${t} <span class="ct">${counts[k]||0}</span></button>`).join("");
+}
+function card(s){
+  const tags=[...(isNew(s.d)?[`<span class="tag new">New</span>`]:[]),...(s.pv.length?[`<span class="tag pvtag">${s.pv.length} sample${s.pv.length>1?"s":""}</span>`]:[]),...s.f.map(f=>`<span class="tag ${f}">${FLAG[f]}</span>`),`<span class="tag" title="${esc(s.p)}">${esc(s.src)}</span>`,`<span class="tag">${fmt(s.d)}</span>`];
+  return `<article class="card" id="sk-${s.n.replace(/[^a-z0-9-]/gi,"_")}" style="--cc:var(--${s.c})">
+    <div class="top"><span class="name">/${esc(s.n)}</span><button class="copy" data-copy="/${esc(s.n)}" aria-label="Copy /${esc(s.n)}">Copy</button></div>
+    <p class="desc">${esc(s.t)}</p>
+    ${s.a?`<p class="ask">Try: <i>“${esc(s.a)}”</i></p>`:""}
+    ${s.pv.length?`<div class="thumbs">${s.pv.map(p=>`<a href="${esc(p.vid||p.img)}" target="_blank" rel="noopener" style="--ar:${p.ar}" aria-label="${esc(p.label)}" ${zattr(p)}><img src="${esc(p.img)}" alt="${esc(p.label)}" loading="lazy"></a>`).join("")}</div>`:""}
+    <div class="tags">${tags.join("")}</div>
+    <div class="repo">${s.r?`<a href="${esc(s.r)}" target="_blank" rel="noopener">${esc(s.r.replace("https://github.com/",""))} ↗</a>`+(s.rf?`<a href="${esc(s.rf)}" target="_blank" rel="noopener">skill folder ↗</a>`:""):`<span class="none">Custom, no public repo</span>`}</div></article>`;
+}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(), sort=$("#sort").value;
+  let list=DATA.filter(s=>(cat==="all"||s.c===cat)&&(!$("#only").checked||s.pv.length)&&(!q||(s.n+" "+s.t+" "+s.a+" "+s.src+" "+s.r+" "+CATS[s.c][0]).toLowerCase().includes(q)));
+  const rank=s=>(s.f.includes("star")?0:1);
+  if(!list.length){$("#list").innerHTML=`<p class="empty">No skill matches “${esc(q)}”. Try a broader word like video, design or 3D.</p>`;return}
+  if(sort==="cat"){
+    $("#list").innerHTML=Object.entries(CATS).map(([k,[t,sub]])=>{
+      const g=list.filter(s=>s.c===k).sort((a,b)=>rank(a)-rank(b)||b.d.localeCompare(a.d)||a.n.localeCompare(b.n));
+      return g.length?`<div class="group"><div class="ghead"><h3 style="color:var(--${k})">${t}</h3><span>${sub} · ${g.length}</span></div><div class="grid">${g.map(card).join("")}</div></div>`:"";
+    }).join("");
+  }else{
+    list.sort(sort==="new"?(a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n):(a,b)=>a.n.localeCompare(b.n));
+    $("#list").innerHTML=`<div class="grid">${list.map(card).join("")}</div>`;
+  }
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;chips();render();return}
+  const g=e.target.closest("[data-go]");
+  if(g){cat="all";$("#q").value="";chips();render();const el=document.getElementById("sk-"+g.dataset.go.replace(/[^a-z0-9-]/gi,"_"));if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}return}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){const t=cp.dataset.copy;let p;try{p=navigator.clipboard.writeText(t)}catch(err){p=Promise.reject(err)}p.then(()=>{cp.textContent="Copied"},()=>{cp.textContent=t}).finally(()=>setTimeout(()=>cp.textContent="Copy",1400))}
+});
+$("#q").addEventListener("input",render);
+$("#sort").addEventListener("change",render);
+$("#only").addEventListener("change",render);
+const repoMap={};DATA.forEach(s=>{if(s.r)(repoMap[s.r]=repoMap[s.r]||[]).push(s.n)});
+$("#repos").innerHTML=Object.entries(repoMap).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([r,ns])=>`<div class="rp"><a href="${esc(r)}" target="_blank" rel="noopener">${esc(r.replace("https://github.com/",""))} ↗</a><span>${ns.length} skill${ns.length>1?"s":""}: ${esc(ns.slice(0,4).join(", "))}${ns.length>4?" …":""}</span></div>`).join("");
+const order=Object.keys(CATS);
+const tiles=DATA.filter(s=>s.pv.length).sort((a,b)=>order.indexOf(a.c)-order.indexOf(b.c)).flatMap(s=>s.pv.filter(p=>!p.full).map(p=>({s,p})));
+$("#gallery").innerHTML=tiles.map(({s,p})=>`<button class="tile" data-go="${esc(s.n)}" style="--ar:${p.ar};--cc:var(--${s.c})" aria-label="${esc(p.label)}, made with /${esc(s.n)}">
+  <span class="media" ${zattr(p)}>${p.vid?`<video muted loop playsinline preload="none" poster="${esc(p.img)}" src="${esc(p.vid)}"></video><span class="play">CLIP</span>`:`<img src="${esc(p.img)}" alt="" loading="lazy">`}</span>
+  <span class="cap"><span class="sk">/${esc(s.n)}</span><span class="lb">${esc(p.label)}</span></span></button>`).join("");
+$("#gcount").textContent=`${tiles.length} samples from ${new Set(tiles.map(t=>t.s.n)).size} skills.`;
+if(!tiles.length){$("#gallery").innerHTML=`<p class="empty" style="padding:18px 0;text-align:left">No samples yet. After you make a video or image with one of these skills, ask Claude: <i>“Add this to the Skill Atlas gallery”</i>. It saves a short loop here so you can compare styles later.</p>`;$("#gcount").textContent=""}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vids=[...document.querySelectorAll("#gallery video")];
+const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+if(!reduce&&"IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?tryPlay(e.target):e.target.pause()),{threshold:.35});
+  vids.forEach(v=>io.observe(v));
+}
+vids.forEach(v=>{const t=v.closest(".tile");t.addEventListener("mouseenter",()=>tryPlay(v));if(reduce)t.addEventListener("mouseleave",()=>v.pause())});
+renderJourneys();chips();render();
+/* Hover magnifier: a larger copy of any sample, beside the pointer target */
+(()=>{
+  if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+  const z=document.createElement("div");z.className="zoom";z.setAttribute("aria-hidden","true");
+  z.innerHTML='<div class="zm"></div><div class="zc"></div>';document.body.appendChild(z);
+  const zm=z.querySelector(".zm"),zc=z.querySelector(".zc");
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur=null;
+  function show(el){
+    if(cur===el)return;cur=el;
+    const ar=parseFloat(el.dataset.zar)||1.78, vw=innerWidth, vh=innerHeight, pad=14;
+    let h=Math.min(vh*0.72, 560), w=h*ar;
+    if(w>Math.min(vw*0.6,720)){w=Math.min(vw*0.6,720);h=w/ar}
+    zm.style.width=w+"px";zm.style.height=h+"px";
+    zm.innerHTML=el.dataset.zvid&&!still?`<video muted loop playsinline autoplay poster="${el.dataset.zimg}" src="${el.dataset.zvid}"></video>`:`<img src="${el.dataset.zimg}" alt="">`;
+    const v=zm.querySelector("video");if(v){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
+    zc.textContent=el.dataset.zcap||"";
+    const r=el.getBoundingClientRect(), bw=w+14, bh=h+14+(zc.textContent?22:0);
+    let x=r.right+pad; if(x+bw>vw-8)x=r.left-pad-bw; if(x<8)x=Math.max(8,Math.min(vw-bw-8,r.left+r.width/2-bw/2));
+    let y=r.top+r.height/2-bh/2; y=Math.max(8,Math.min(vh-bh-8,y));
+    z.style.left=x+"px";z.style.top=y+"px";z.classList.add("on");
+  }
+  function hide(){cur=null;z.classList.remove("on");const v=zm.querySelector("video");if(v)v.pause()}
+  document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-zimg]");el?show(el):cur&&hide()});
+  document.addEventListener("focusin",e=>{const el=e.target.closest("[data-zimg]")||e.target.querySelector?.("[data-zimg]");el?show(el):hide()});
+  document.addEventListener("focusout",hide);
+  addEventListener("scroll",hide,{passive:true});
+})();
+</script>

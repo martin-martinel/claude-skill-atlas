@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+bundled/skill-atlas/config.json
+bundled/skill-atlas/scripts/my_previews.py
+bundled/skill-atlas/previews/
+bundled/skill-atlas/skill-atlas.html

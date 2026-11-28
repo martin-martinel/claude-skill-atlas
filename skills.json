@@ -1,0 +1,725 @@
+{
+ "version": 1,
+ "sources": [
+  {
+   "repo": "alchaincyf/huashu-design",
+   "ref": "e8d1148a80d5a281d4247cffe320add3df017928",
+   "skills": [
+    {
+     "name": "huashu-design",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "huashu-design",
+   "repo_url": "https://github.com/alchaincyf/huashu-design"
+  },
+  {
+   "repo": "annnguyentt/anatomy-reveal-skill",
+   "ref": "dd01e1c04559d79002da07862e26f8a5c2a07644",
+   "skills": [
+    {
+     "name": "anatomy-reveal",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "anatomy-reveal-skill",
+   "repo_url": "https://github.com/annnguyentt/anatomy-reveal-skill"
+  },
+  {
+   "repo": "anthropics/skills",
+   "ref": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+   "skills": [
+    {
+     "name": "academy-guide",
+     "path": "skills/academy-guide"
+    },
+    {
+     "name": "algorithmic-art",
+     "path": "skills/algorithmic-art"
+    },
+    {
+     "name": "brand-guidelines",
+     "path": "skills/brand-guidelines"
+    },
+    {
+     "name": "canvas-design",
+     "path": "skills/canvas-design"
+    },
+    {
+     "name": "discernment-nudge",
+     "path": "skills/discernment-nudge"
+    },
+    {
+     "name": "doc-coauthoring",
+     "path": "skills/doc-coauthoring"
+    },
+    {
+     "name": "frontend-design",
+     "path": "skills/frontend-design"
+    },
+    {
+     "name": "internal-comms",
+     "path": "skills/internal-comms"
+    },
+    {
+     "name": "mcp-builder",
+     "path": "skills/mcp-builder"
+    },
+    {
+     "name": "slack-gif-creator",
+     "path": "skills/slack-gif-creator"
+    },
+    {
+     "name": "theme-factory",
+     "path": "skills/theme-factory"
+    },
+    {
+     "name": "web-artifacts-builder",
+     "path": "skills/web-artifacts-builder"
+    },
+    {
+     "name": "webapp-testing",
+     "path": "skills/webapp-testing"
+    }
+   ],
+   "license": "see repo",
+   "dir": "anthropics-skills",
+   "repo_url": "https://github.com/anthropics/skills"
+  },
+  {
+   "repo": "charlie947/motion-graphics-skills",
+   "ref": "229022ebca76972e119e36ada23a1648d51665ab",
+   "skills": [
+    {
+     "name": "animated-chart",
+     "path": "skills/animated-chart"
+    },
+    {
+     "name": "apple-launch-film",
+     "path": "skills/apple-launch-film"
+    },
+    {
+     "name": "brand-intake",
+     "path": "skills/brand-intake"
+    },
+    {
+     "name": "launch-video",
+     "path": "skills/launch-video"
+    },
+    {
+     "name": "milestone-reveal",
+     "path": "skills/milestone-reveal"
+    },
+    {
+     "name": "motion-brief-writer",
+     "path": "skills/motion-brief-writer"
+    },
+    {
+     "name": "motion-effects",
+     "path": "skills/motion-effects"
+    },
+    {
+     "name": "reel-export",
+     "path": "skills/reel-export"
+    },
+    {
+     "name": "reference-to-motion",
+     "path": "skills/reference-to-motion"
+    },
+    {
+     "name": "title-sequence-3d",
+     "path": "skills/title-sequence-3d"
+    },
+    {
+     "name": "vox-explainer",
+     "path": "skills/vox-explainer"
+    }
+   ],
+   "license": "MIT",
+   "dir": "motion-graphics-skills",
+   "repo_url": "https://github.com/charlie947/motion-graphics-skills"
+  },
+  {
+   "repo": "Cocoon-AI/architecture-diagram-generator",
+   "ref": "4b9087d55268c79a935105439dbcd37b630fc3f3",
+   "skills": [
+    {
+     "name": "architecture-diagram",
+     "path": "architecture-diagram"
+    }
+   ],
+   "license": "MIT",
+   "dir": "architecture-diagram-generator",
+   "repo_url": "https://github.com/Cocoon-AI/architecture-diagram-generator"
+  },
+  {
+   "repo": "ConardLi/garden-skills",
+   "ref": "9578a34edf3c359da23d8a632b72790834961d11",
+   "skills": [
+    {
+     "name": "beautiful-article",
+     "path": "skills/beautiful-article"
+    },
+    {
+     "name": "gpt-image-2",
+     "path": "skills/gpt-image-2"
+    },
+    {
+     "name": "kb-retriever",
+     "path": "skills/kb-retriever"
+    },
+    {
+     "name": "motion-showreel",
+     "path": "skills/motion-showreel"
+    },
+    {
+     "name": "web-design-engineer",
+     "path": "skills/web-design-engineer"
+    },
+    {
+     "name": "web-video-presentation",
+     "path": "skills/web-video-presentation"
+    }
+   ],
+   "license": "MIT",
+   "dir": "garden-skills",
+   "repo_url": "https://github.com/ConardLi/garden-skills"
+  },
+  {
+   "repo": "dominikmartn/nothing-design-skill",
+   "ref": "6bec3c79022db860c739531e1c3bcecef3922d89",
+   "skills": [
+    {
+     "name": "nothing-design",
+     "path": "nothing-design"
+    }
+   ],
+   "license": "MIT",
+   "dir": "nothing-design-skill",
+   "repo_url": "https://github.com/dominikmartn/nothing-design-skill"
+  },
+  {
+   "repo": "EL4CTEO/blender-skills",
+   "ref": "b1b21dfb73bc40b874ebf2aa12645931bfed3523",
+   "skills": [
+    {
+     "name": "blender-animation",
+     "path": "skills/blender-animation"
+    },
+    {
+     "name": "blender-character-rigging",
+     "path": "skills/blender-character-rigging"
+    },
+    {
+     "name": "blender-core",
+     "path": "skills/blender-core"
+    },
+    {
+     "name": "blender-geometry-nodes",
+     "path": "skills/blender-geometry-nodes"
+    },
+    {
+     "name": "blender-hair-grooming",
+     "path": "skills/blender-hair-grooming"
+    },
+    {
+     "name": "blender-lighting-lookdev",
+     "path": "skills/blender-lighting-lookdev"
+    },
+    {
+     "name": "blender-pbr-materials",
+     "path": "skills/blender-pbr-materials"
+    },
+    {
+     "name": "blender-rendering",
+     "path": "skills/blender-rendering"
+    },
+    {
+     "name": "blender-simulation",
+     "path": "skills/blender-simulation"
+    }
+   ],
+   "license": "MIT",
+   "dir": "blender-skills",
+   "repo_url": "https://github.com/EL4CTEO/blender-skills"
+  },
+  {
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "ref": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+   "skills": [
+    {
+     "name": "threejs-gltf-loading",
+     "path": "skills/web-engines/threejs-gltf-loading"
+    },
+    {
+     "name": "threejs-materials-lighting",
+     "path": "skills/web-engines/threejs-materials-lighting"
+    },
+    {
+     "name": "threejs-scene-setup",
+     "path": "skills/web-engines/threejs-scene-setup"
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "awesome-gamedev-agent-skills",
+   "repo_url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+  },
+  {
+   "repo": "google-labs-code/stitch-skills",
+   "ref": "0337446dadde6f8c94210444e2aa9d546126480f",
+   "skills": [
+    {
+     "name": "design-md",
+     "path": "plugins/stitch-utilities/skills/design-md"
+    },
+    {
+     "name": "enhance-prompt",
+     "path": "plugins/stitch-utilities/skills/enhance-prompt"
+    },
+    {
+     "name": "react-vite-dashboard",
+     "path": "plugins/stitch-build/skills/react-vite-dashboard"
+    },
+    {
+     "name": "remotion",
+     "path": "plugins/stitch-build/skills/remotion"
+    },
+    {
+     "name": "shadcn-ui",
+     "path": "plugins/stitch-build/skills/shadcn-ui"
+    },
+    {
+     "name": "site-md",
+     "path": "plugins/stitch-utilities/skills/site-md"
+    },
+    {
+     "name": "stitch-loop",
+     "path": "plugins/stitch-utilities/skills/stitch-loop"
+    },
+    {
+     "name": "stitch::code-to-design",
+     "path": "plugins/stitch-design/skills/code-to-design"
+    },
+    {
+     "name": "stitch::extract-design-md",
+     "path": "plugins/stitch-design/skills/extract-design-md"
+    },
+    {
+     "name": "stitch::extract-static-html",
+     "path": "plugins/stitch-design/skills/extract-static-html"
+    },
+    {
+     "name": "stitch::generate-design",
+     "path": "plugins/stitch-design/skills/generate-design"
+    },
+    {
+     "name": "stitch::manage-design-system",
+     "path": "plugins/stitch-design/skills/manage-design-system"
+    },
+    {
+     "name": "stitch::react-components",
+     "path": "plugins/stitch-build/skills/react-components"
+    },
+    {
+     "name": "stitch::react-native",
+     "path": "plugins/stitch-build/skills/react-native"
+    },
+    {
+     "name": "stitch::upload-to-stitch",
+     "path": "plugins/stitch-design/skills/upload-to-stitch"
+    },
+    {
+     "name": "taste-design",
+     "path": "plugins/stitch-utilities/skills/taste-design"
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "stitch-skills",
+   "repo_url": "https://github.com/google-labs-code/stitch-skills"
+  },
+  {
+   "repo": "greensock/gsap-skills",
+   "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+   "skills": [
+    {
+     "name": "gsap-core",
+     "path": "skills/gsap-core"
+    },
+    {
+     "name": "gsap-frameworks",
+     "path": "skills/gsap-frameworks"
+    },
+    {
+     "name": "gsap-performance",
+     "path": "skills/gsap-performance"
+    },
+    {
+     "name": "gsap-plugins",
+     "path": "skills/gsap-plugins"
+    },
+    {
+     "name": "gsap-react",
+     "path": "skills/gsap-react"
+    },
+    {
+     "name": "gsap-scrolltrigger",
+     "path": "skills/gsap-scrolltrigger"
+    },
+    {
+     "name": "gsap-timeline",
+     "path": "skills/gsap-timeline"
+    },
+    {
+     "name": "gsap-utils",
+     "path": "skills/gsap-utils"
+    }
+   ],
+   "license": "MIT",
+   "dir": "gsap-skills",
+   "repo_url": "https://github.com/greensock/gsap-skills"
+  },
+  {
+   "repo": "heygen-com/hyperframes",
+   "ref": "32ff8b332323cfcff29be3ede278fc7810b6f5a5",
+   "skills": [
+    {
+     "name": "figma",
+     "path": "skills/figma"
+    },
+    {
+     "name": "hyperframes",
+     "path": "skills/hyperframes"
+    },
+    {
+     "name": "hyperframes-cli",
+     "path": "skills/hyperframes-cli"
+    },
+    {
+     "name": "hyperframes-registry",
+     "path": "skills/hyperframes-registry"
+    },
+    {
+     "name": "media-use",
+     "path": "skills/media-use"
+    },
+    {
+     "name": "remotion-to-hyperframes",
+     "path": "skills/remotion-to-hyperframes"
+    },
+    {
+     "name": "reverse-any-video",
+     "path": "skills/reverse-any-video"
+    },
+    {
+     "name": "slideshow",
+     "path": "skills/slideshow"
+    },
+    {
+     "name": "style-sampling",
+     "path": "skills/style-sampling"
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "hyperframes",
+   "repo_url": "https://github.com/heygen-com/hyperframes"
+  },
+  {
+   "repo": "JuneYaooo/rea-video",
+   "ref": "78160e053d378018e970d802d7bb7fa976c649f3",
+   "skills": [
+    {
+     "name": "rea-video",
+     "path": "skills/rea-video"
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "rea-video",
+   "repo_url": "https://github.com/JuneYaooo/rea-video"
+  },
+  {
+   "repo": "kaankiziltug/logo-design-skill",
+   "ref": "e9eaddc07895575253d6663320354a708f53e955",
+   "skills": [
+    {
+     "name": "logo-design",
+     "path": "skills/logo-design"
+    }
+   ],
+   "license": "MIT",
+   "dir": "logo-design-skill",
+   "repo_url": "https://github.com/kaankiziltug/logo-design-skill"
+  },
+  {
+   "repo": "kaomei/stickman-video-director",
+   "ref": "b2db6f3c927214d796afd86a2be84b7c0ffa82a4",
+   "skills": [
+    {
+     "name": "directing-stickman-videos",
+     "path": "skills/directing-stickman-videos"
+    }
+   ],
+   "license": "MIT",
+   "dir": "stickman-video-director",
+   "repo_url": "https://github.com/kaomei/stickman-video-director"
+  },
+  {
+   "repo": "LottieFiles/motion-design-skill",
+   "ref": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+   "skills": [
+    {
+     "name": "motion-design",
+     "path": "skills/motion-design"
+    }
+   ],
+   "license": "MIT",
+   "dir": "motion-design-skill",
+   "repo_url": "https://github.com/LottieFiles/motion-design-skill"
+  },
+  {
+   "repo": "mromidev/claude-animated-shorts",
+   "ref": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+   "skills": [
+    {
+     "name": "cartoon-3d-short",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "claude-animated-shorts",
+   "repo_url": "https://github.com/mromidev/claude-animated-shorts"
+  },
+  {
+   "repo": "Nutlope/hallmark",
+   "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+   "skills": [
+    {
+     "name": "hallmark",
+     "path": "skills/hallmark"
+    }
+   ],
+   "license": "MIT",
+   "dir": "hallmark",
+   "repo_url": "https://github.com/Nutlope/hallmark"
+  },
+  {
+   "repo": "oil-oil/oil-motion",
+   "ref": "07e31f2265f80caa8f2c1df825d85ac24a46307c",
+   "skills": [
+    {
+     "name": "oil-motion",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "oil-motion",
+   "repo_url": "https://github.com/oil-oil/oil-motion"
+  },
+  {
+   "repo": "op7418/guizang-ppt-skill",
+   "ref": "93d21bf4a73a851907a6eb00acbf30618236667a",
+   "skills": [
+    {
+     "name": "guizang-ppt-skill",
+     "path": "."
+    }
+   ],
+   "license": "AGPL-3.0",
+   "dir": "guizang-ppt-skill",
+   "repo_url": "https://github.com/op7418/guizang-ppt-skill"
+  },
+  {
+   "repo": "patch-gg/pixelfx",
+   "ref": "5294518ce7c72e48b6100a744596e0acf57f2826",
+   "skills": [
+    {
+     "name": "pixelfx",
+     "path": "skills/pixelfx"
+    }
+   ],
+   "license": "MIT",
+   "dir": "pixelfx",
+   "repo_url": "https://github.com/patch-gg/pixelfx"
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "ref": "d41d9860b0094dcb68030657da63461212835aaa",
+   "skills": [
+    {
+     "name": "impeccable",
+     "path": "plugin/skills/impeccable"
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "impeccable",
+   "repo_url": "https://github.com/pbakaus/impeccable"
+  },
+  {
+   "repo": "remotion-dev/skills",
+   "ref": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+   "skills": [
+    {
+     "name": "remotion-best-practices",
+     "path": "skills/remotion-best-practices"
+    },
+    {
+     "name": "remotion-captions",
+     "path": "skills/remotion-captions"
+    },
+    {
+     "name": "remotion-create",
+     "path": "skills/remotion-create"
+    },
+    {
+     "name": "remotion-docs",
+     "path": "skills/remotion-docs"
+    },
+    {
+     "name": "remotion-interactivity",
+     "path": "skills/remotion-interactivity"
+    },
+    {
+     "name": "remotion-license",
+     "path": "skills/remotion-license"
+    },
+    {
+     "name": "remotion-maps",
+     "path": "skills/remotion-maps"
+    },
+    {
+     "name": "remotion-markup",
+     "path": "skills/remotion-markup"
+    },
+    {
+     "name": "remotion-multimedia",
+     "path": "skills/remotion-multimedia"
+    },
+    {
+     "name": "remotion-render",
+     "path": "skills/remotion-render"
+    },
+    {
+     "name": "remotion-saas",
+     "path": "skills/remotion-saas"
+    },
+    {
+     "name": "remotion-studio",
+     "path": "skills/remotion-studio"
+    },
+    {
+     "name": "remotion-upgrade",
+     "path": "skills/remotion-upgrade"
+    }
+   ],
+   "license": "see repo",
+   "dir": "remotion-skills",
+   "repo_url": "https://github.com/remotion-dev/skills"
+  },
+  {
+   "repo": "sarpstar/cinecode",
+   "ref": "c8a3e7552699360a2b0142c9620882af2069eedb",
+   "skills": [
+    {
+     "name": "cinecode",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "cinecode",
+   "repo_url": "https://github.com/sarpstar/cinecode"
+  },
+  {
+   "repo": "tuzhechen2005/opus-video-skills",
+   "ref": "dafed5bd55eb8bca01baeff2b059cab2446cf042",
+   "skills": [
+    {
+     "name": "kinetic-reel",
+     "path": "skills/kinetic-reel"
+    },
+    {
+     "name": "painted-animation",
+     "path": "skills/painted-animation"
+    }
+   ],
+   "license": "NOASSERTION",
+   "dir": "opus-video-skills",
+   "repo_url": "https://github.com/tuzhechen2005/opus-video-skills"
+  },
+  {
+   "repo": "Vincentwei1021/anything2explainer",
+   "ref": "4f738189d866a8a1d1abd008456303617279a2c2",
+   "skills": [
+    {
+     "name": "anything2explainer",
+     "path": "."
+    }
+   ],
+   "license": "NOASSERTION",
+   "dir": "anything2explainer",
+   "repo_url": "https://github.com/Vincentwei1021/anything2explainer"
+  },
+  {
+   "repo": "Vincentwei1021/video-shotcraft",
+   "ref": "42f922fe076f6428814d10f6184caf22a8b2adc2",
+   "skills": [
+    {
+     "name": "video-shotcraft",
+     "path": "."
+    }
+   ],
+   "license": "Apache-2.0",
+   "dir": "video-shotcraft",
+   "repo_url": "https://github.com/Vincentwei1021/video-shotcraft"
+  },
+  {
+   "repo": "wheresryan22/anatomy",
+   "ref": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+   "skills": [
+    {
+     "name": "anatomy",
+     "path": "."
+    }
+   ],
+   "license": "MIT",
+   "dir": "anatomy",
+   "repo_url": "https://github.com/wheresryan22/anatomy"
+  }
+ ],
+ "npm": [
+  {
+   "name": "wan-cli",
+   "package": "@wan-ai/cli",
+   "note": "its postinstall adds the wan-cli skill"
+  }
+ ],
+ "bundled": [
+  "ad-fetch",
+  "blender-studio",
+  "motion-libs",
+  "skill-atlas",
+  "trendjack-animator"
+ ],
+ "bundled_info": {
+  "ad-fetch": {
+   "license": "MIT",
+   "origin": "made for this repo"
+  },
+  "blender-studio": {
+   "license": "MIT",
+   "origin": "made for this repo"
+  },
+  "motion-libs": {
+   "license": "MIT",
+   "origin": "made for this repo (vendors Tone.js, MIT)"
+  },
+  "skill-atlas": {
+   "license": "MIT",
+   "origin": "made for this repo"
+  },
+  "trendjack-animator": {
+   "license": "MIT",
+   "origin": "agentchad.io skill library (no public repo), adapted from github.com/holy-templar/drama-song-ad; adds a Wan engine option"
+  }
+ }
+}
