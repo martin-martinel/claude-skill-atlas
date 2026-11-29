@@ -1,6 +1,6 @@
 # Claude Skill Atlas
 
-A ready-made set of **116 Claude Code skills for marketers and content creators**: AI animated ads, code-made
+A ready-made set of **117 Claude Code skills for marketers and content creators**: AI animated ads, code-made
 motion graphics, video breakdowns, HyperFrames and Remotion, Blender 3D, brand and web design. It comes with the
 **Skill Atlas**, a visual page that shows every skill, what it's for and where to start.
 
@@ -26,7 +26,7 @@ Then start a new Claude Code session and type `/skill-atlas`.
 
 ## What's inside
 
-- **`skills.json`**: the 29 GitHub repos the skills come from, each pinned to the commit it was tested with.
+- **`skills.json`**: the 30 GitHub repos the skills come from, each pinned to the commit it was tested with.
   Nothing is copied from those repos; the installer clones them so each skill keeps its own license and README.
 - **`bundled/`**: 5 skills that have no other public home:
   - `skill-atlas` builds and refreshes the visual overview page.
@@ -46,7 +46,7 @@ After installing, `/skill-atlas` publishes a private page in your claude.ai acco
 - **Getting started**: four step-by-step routes (remake an ad you like, your first AI animated ad, a launch video
   without AI credits, a weekly content engine).
 - **Style gallery**: your own output, added as you go ("add this to the Skill Atlas gallery").
-- **Pick by job**: the best skill for 17 common jobs, with alternatives.
+- **Pick by job**: the best skill for 18 common jobs, with alternatives.
 - **Every skill as a card**: plain-English summary, an example request, cost and language tags, its source repo,
   and sample images where the authors publish them. Search, filter and sort.
 

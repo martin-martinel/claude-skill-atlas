@@ -10,6 +10,7 @@ C = {
 "kinetic-reel":("motion","Kinetic-typography reels: showreels, promos, intro films with bold type in motion.","Make a 20 s kinetic type promo for my agency","star"),
 "brag":("motion","Reads your project's code and turns the site or app into a short, polished launch video with HyperFrames, plus share copy. Optional voiceover with --voice.","/brag on this project, vertical, 20 s","star"),
 "brag-slim":("motion","Lighter /brag: a launch video from a project folder or any website URL, built with tools already on your Mac (music, motion, share copy). /brag hands off to it on newer Claude models.","Brag about https://mysite.com as a vertical video",""),
+"effects":("motion","51 face-tracking effects for talking-head videos: orbit, spotlight, glass widgets, comment box, phone fan, headline wall, iMessage pop-ups, text behind your head. Fine for client work; no resale (PolyForm Shield).","Add the spotlight effect when I say 'Claude' in this video","star"),
 "launch-video":("motion","30-45 s SaaS launch-day video: one sentence split across scenes over real product screens.","Make a launch video for my app",""),
 "apple-launch-film":("motion","Apple-keynote-style Mac launch film: menu bar, notch growing into widgets, gradient wallpapers.","Make an Apple-style launch film for my Mac app",""),
 "vox-explainer":("motion","30-60 s Vox-style documentary explainer: torn paper, halftone, bold condensed type.","Make a Vox-style explainer on why eggs got expensive",""),
@@ -132,6 +133,9 @@ REPO_OVERRIDES["anatomy"] = "https://github.com/wheresryan22/anatomy"
 # Paths may use {src} (where source repos are cloned) and {skills} (~/.claude/skills).
 # Put samples from your own projects in my_previews.py (MY_PREVIEWS, same shapes); it is never overwritten.
 PREVIEWS = {
+    "effects": [
+        ("{src}/video-effects/assets/preview.jpg", "36 of the 51 effects, by the author"),
+    ],
     "brag": [
         ("{src}/brag/docs/examples/horse-tinder/brag.jpg", "Example by the author · Horse Tinder"),
         ("{src}/brag/docs/examples/fish-flight-school/brag.jpg", "Example by the author · Fish Flight School"),

@@ -34,10 +34,14 @@ Check a repo's license before using its skills commercially.
 | [tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) | see repo | `dafed5b` | kinetic-reel, painted-animation |
 | [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) | see repo | `4f73818` | anything2explainer |
 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Apache-2.0 | `42f922f` | video-shotcraft |
+| [Vibha-Ramprakash/claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) | PolyForm Shield 1.0.0 | `8db3d94` | effects |
 | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | MIT | `1482e84` | anatomy |
 
 `see repo`: GitHub could not detect a standard license file; read the repo's README or license terms.
 `anthropics/skills`: each skill folder carries its own license terms.
+`claude-video-effects` (PolyForm Shield): free to use in your own and client videos and to change for your edits; not
+for resale or for building into a competing product, course, template pack or plugin. That's why this repo links
+to it instead of copying it.
 
 ## Bundled in this repo
 
