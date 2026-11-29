@@ -143,6 +143,8 @@ def make_preview(skill, i, s):
             preview_missing.append(f'{skill}: {src}')
             return None
         rel = f'previews/{skill}-{os.path.basename(src)}'
+        if rel in preview_files:  # several samples share a file name (e.g. examples/*/brag.jpg)
+            rel = f'previews/{skill}-{i}-{os.path.basename(src)}'
         shutil.copyfile(src, os.path.join(os.path.dirname(HERE), rel))
         preview_files.append(rel)
         return dict(img=rel, label=label, full=True, ar=aspect(os.path.join(os.path.dirname(HERE), rel)))

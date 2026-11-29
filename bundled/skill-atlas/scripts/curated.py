@@ -8,6 +8,8 @@ C = {
 "painted-animation":("ads","Hand-painted watercolour-and-ink cartoon videos with p5.brush, rendered frame by frame. Good for music and lyric videos.","Make a watercolour music video of Clawd for this song",""),
 "anatomy-reveal":("motion","Any physical object as an isometric exploded-view figure, plus a product-reveal film that tumbles, explodes and reassembles.","Make a 10 s exploded-view reveal of a pour-over kettle",""),
 "kinetic-reel":("motion","Kinetic-typography reels: showreels, promos, intro films with bold type in motion.","Make a 20 s kinetic type promo for my agency","star"),
+"brag":("motion","Reads your project's code and turns the site or app into a short, polished launch video with HyperFrames, plus share copy. Optional voiceover with --voice.","/brag on this project, vertical, 20 s","star"),
+"brag-slim":("motion","Lighter /brag: a launch video from a project folder or any website URL, built with tools already on your Mac (music, motion, share copy). /brag hands off to it on newer Claude models.","Brag about https://mysite.com as a vertical video",""),
 "launch-video":("motion","30-45 s SaaS launch-day video: one sentence split across scenes over real product screens.","Make a launch video for my app",""),
 "apple-launch-film":("motion","Apple-keynote-style Mac launch film: menu bar, notch growing into widgets, gradient wallpapers.","Make an Apple-style launch film for my Mac app",""),
 "vox-explainer":("motion","30-60 s Vox-style documentary explainer: torn paper, halftone, bold condensed type.","Make a Vox-style explainer on why eggs got expensive",""),
@@ -130,6 +132,14 @@ REPO_OVERRIDES["anatomy"] = "https://github.com/wheresryan22/anatomy"
 # Paths may use {src} (where source repos are cloned) and {skills} (~/.claude/skills).
 # Put samples from your own projects in my_previews.py (MY_PREVIEWS, same shapes); it is never overwritten.
 PREVIEWS = {
+    "brag": [
+        ("{src}/brag/docs/examples/horse-tinder/brag.jpg", "Example by the author · Horse Tinder"),
+        ("{src}/brag/docs/examples/fish-flight-school/brag.jpg", "Example by the author · Fish Flight School"),
+        ("{src}/brag/docs/examples/taxi-for-taxis/brag.jpg", "Example by the author · Taxi for Taxis"),
+    ],
+    "brag-slim": [
+        ("{src}/brag/docs/assets/brag-slim/brag.jpg", "Example by the author · brag-slim"),
+    ],
     "directing-stickman-videos": [
         ("{src}/stickman-video-director/skills/directing-stickman-videos/assets/style-previews/a.en.jpg", "A1–A8 · Model Engine styles"),
         ("{src}/stickman-video-director/skills/directing-stickman-videos/assets/style-previews/b.en.jpg", "B1–B8 · Code Engine styles"),

@@ -14,7 +14,7 @@ cd ~/claude-skill-atlas
 
 ## 2. Agree on the plan before installing
 
-1. Run `python3 install.py --list` and summarise it for the user: 114 skills from 28 GitHub repos plus 5 bundled
+1. Run `python3 install.py --list` and summarise it for the user: 116 skills from 29 GitHub repos plus 5 bundled
    ones, grouped roughly as AI ads and story videos, code-made motion graphics, video analysis, video engines
    (HyperFrames, Remotion, GSAP), 3D and Blender, brand and design, web and UI, docs and decks, dev tools.
    Mention which ones are already installed.

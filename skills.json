@@ -465,6 +465,23 @@
    "repo_url": "https://github.com/kaomei/stickman-video-director"
   },
   {
+   "repo": "latent-spaces/brag",
+   "ref": "06379432a9243c951dfcc051153be18d2d261044",
+   "skills": [
+    {
+     "name": "brag",
+     "path": "skills/brag"
+    },
+    {
+     "name": "brag-slim",
+     "path": "skills/brag-slim"
+    }
+   ],
+   "license": "MIT",
+   "dir": "brag",
+   "repo_url": "https://github.com/latent-spaces/brag"
+  },
+  {
    "repo": "LottieFiles/motion-design-skill",
    "ref": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
    "skills": [

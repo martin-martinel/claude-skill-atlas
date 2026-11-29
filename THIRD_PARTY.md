@@ -21,6 +21,7 @@ Check a repo's license before using its skills commercially.
 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Apache-2.0 | `78160e0` | rea-video |
 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | MIT | `e9eaddc` | logo-design |
 | [kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) | MIT | `b2db6f3` | directing-stickman-videos |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | MIT | `0637943` | brag, brag-slim |
 | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | `d77a9fc` | motion-design |
 | [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | MIT | `e3b817b` | cartoon-3d-short |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | `04977e1` | hallmark |
